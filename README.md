@@ -214,5 +214,9 @@ To create new release:
 1. After merge release action will be triggered automatically
 1. Navigate to Repo => Actions and see last actions logs for further details
 
-The release also builds the k8s prod image ("CI K8s Prod") and pushes it to the prod registry as
-`<tag>`. To rebuild an existing tag, run "CI K8s Prod" manually and pick the tag in "Use workflow from".
+The release also starts "CI K8s Prod", which builds the k8s image from the tag and pushes it to the
+prod registry as `<tag>`:
+
+- It needs a published release with a tag on `main`
+- If it fails, re-run the failed "CI K8s Prod" jobs, or run "CI K8s Prod" by hand from `main` with the release tag
+- Once a tag's image is in the prod registry, you cannot rebuild it. Make a new release
