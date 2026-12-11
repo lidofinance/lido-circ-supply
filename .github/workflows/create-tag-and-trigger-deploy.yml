@@ -45,11 +45,26 @@ jobs:
     with:
       tag: ${{ needs.bump.outputs.tag }}
 
+  # The release above is created with GITHUB_TOKEN, so it fires no `release` event
+  # and the template's run_on_release.yaml relay would never run. Dispatch directly.
   k8s-prod:
     needs: bump
-    name: Build and push k8s prod image
+    name: Dispatch k8s prod build
     if: "contains(github.event.head_commit.message, 'chore(release)')"
-    uses: ./.github/workflows/ci-prod-k8s.yml
-    secrets: inherit
-    with:
-      tag: ${{ needs.bump.outputs.tag }}
+    runs-on: ubuntu-22.04
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch release build from main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.bump.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          gh workflow run ci-prod-k8s.yml \
+            --repo "$GH_REPO" \
+            --ref main \
+            -f tag="$RELEASE_TAG"
