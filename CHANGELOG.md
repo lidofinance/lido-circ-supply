@@ -1,4 +1,8 @@
-# [0.6.0](https://github.com/lidofinance/lido-circ-supply/compare/0.5.0...0.6.0) (2026-10-29)
+## [0.6.1](https://github.com/lidofinance/lido-circ-supply/compare/0.6.0...0.6.1) (2026-12-16)
+
+
+
+# [0.6.0](https://github.com/lidofinance/lido-circ-supply/compare/0.5.0...0.6.0) (2026-11-03)
 
 
 ### Bug Fixes
