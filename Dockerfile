@@ -30,8 +30,8 @@ COPY --from=production-deps /app/node_modules ./node_modules
 COPY --from=building /app/dist ./dist
 COPY ./package.json ./build-info.json ./
 
-# Set by lidofinance/actions k8s-build-push-harbor. Old-infra and local builds leave
-# them empty, so build-info.json stays as copied (infra-mainnet fills it beforehand).
+# Set by lidofinance/actions k8s-build-push-harbor. Local builds leave them empty,
+# so build-info.json stays as copied.
 ARG BUILD_VERSION=
 ARG BUILD_BRANCH=
 ARG BUILD_COMMIT=

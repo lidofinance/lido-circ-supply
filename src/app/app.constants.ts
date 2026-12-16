@@ -5,7 +5,6 @@ import { join } from 'path';
 // npm_package_* env variables are not set — read package.json instead
 const packageJson = JSON.parse(readFileSync(join(__dirname, '..', '..', 'package.json'), 'utf8'));
 
-export const APP_VERSION: string = packageJson.version;
 export const APP_NAME: string = packageJson.name;
 export const APP_DESCRIPTION: string = packageJson.description;
 
@@ -31,5 +30,9 @@ const getBuildInfoField = (field: string): string => {
   return value;
 };
 
+// Releases no longer bump package.json; release builds write the tag into build-info.json.
+// Non-release builds write an image tag or branch there (e.g. "staging"), so only SemVer counts.
+const buildVersion = getBuildInfoField('version');
+export const APP_VERSION: string = /^v?\d+\.\d+\.\d+$/.test(buildVersion) ? buildVersion : packageJson.version;
 export const APP_BRANCH: string = getBuildInfoField('branch');
 export const APP_COMMIT: string = getBuildInfoField('commit');
