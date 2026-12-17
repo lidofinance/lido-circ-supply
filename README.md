@@ -204,19 +204,20 @@ Lido Circ Supply is [MIT licensed](LICENSE).
 
 ## Release flow
 
-To create new release:
+Each merge to `main` updates a draft release with the next version and the changelog.
+Release notes live in GitHub Releases; `CHANGELOG.md` and the `package.json` version are no longer updated.
 
-1. Merge all changes to the `main` branch
-1. Navigate to Repo => Actions
-1. Run action "Prepare release" action against `main` branch
-1. When action execution is finished, navigate to Repo => Pull requests
-1. Find pull request named "chore(release): X.X.X" review and merge it with "Rebase and merge" (or "Squash and merge")
-1. After merge release action will be triggered automatically
-1. Navigate to Repo => Actions and see last actions logs for further details
+To release:
 
-The release also starts "CI K8s Prod", which builds the k8s image from the tag and pushes it to the
-prod registry as `<tag>`:
+1. Open the draft in Repo => Releases. If you see several drafts, keep the highest version and delete the rest
+1. Check the version and the notes. Edit them if needed
+1. Publish. GitHub creates the tag on `main`
+1. Watch the builds in Repo => Actions:
+   - "CI Build prod image" builds the classic infra image
+   - "CI K8s Release", then "CI K8s Prod", build the k8s image from the tag and push it to the prod registry as `<tag>`
+
+The k8s prod build:
 
 - It needs a published release with a tag on `main`
 - If it fails, re-run the failed "CI K8s Prod" jobs, or run "CI K8s Prod" by hand from `main` with the release tag
-- Once a tag's image is in the prod registry, you cannot rebuild it. Make a new release
+- Once a tag's image is in the prod registry, you cannot rebuild it. Publish a new release
