@@ -7,7 +7,7 @@ Service returns circulating supply for Lido tokens.
 API service is deployed in the mainnet and testnet chains. A list of available endpoints can be found in the Swagger:
 
 - Mainnet: https://circ-supply.lido.fi/api
-- Goerli: https://circ-supply.testnet.fi/api
+- Hoodi: https://circ-supply-hoodi.testnet.fi/api
 
 ## Circ supply calculations
 
@@ -212,9 +212,7 @@ To release:
 1. Open the draft in Repo => Releases. If you see several drafts, keep the highest version and delete the rest
 1. Check the version and the notes. Edit them if needed
 1. Publish. GitHub creates the tag on `main`
-1. Watch the builds in Repo => Actions:
-   - "CI Build prod image" builds the classic infra image
-   - "CI K8s Release", then "CI K8s Prod", build the k8s image from the tag and push it to the prod registry as `<tag>`
+1. Watch the build in Repo => Actions: "CI K8s Release", then "CI K8s Prod", build the k8s image from the tag and push it to the prod registry as `<tag>`
 
 The k8s prod build:
 
